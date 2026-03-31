@@ -1,3 +1,4 @@
+/*
 package com.example.teacherservice.security;
 
 import jakarta.servlet.http.HttpServletRequest;
@@ -40,3 +41,4 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
         response.getOutputStream().write(new com.fasterxml.jackson.databind.ObjectMapper().writeValueAsBytes(responseBody));
     }
 }
+*/

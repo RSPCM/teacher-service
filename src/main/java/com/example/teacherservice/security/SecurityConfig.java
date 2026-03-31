@@ -1,3 +1,4 @@
+/*
 package com.example.teacherservice.security;
 
 import com.example.teacherservice.util.AuditLoggingFilter;
@@ -23,7 +24,6 @@ public class SecurityConfig {
             "/ws/**"
     };
 
-    private final JwtAuthFilter jwtAuthFilter;
     private final JwtAuthenticationEntryPoint jwtAuthenticationEntryPoint;
     private final AuditLoggingFilter auditLoggingFilter;
 
@@ -39,9 +39,9 @@ public class SecurityConfig {
                         .requestMatchers(WHITE_LIST_URL).permitAll()
                         .anyRequest().authenticated())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
                 .addFilterAfter(auditLoggingFilter, UsernamePasswordAuthenticationFilter.class)
                 .exceptionHandling(ex -> ex.authenticationEntryPoint(jwtAuthenticationEntryPoint))
                 .build();
     }
 }
+*/

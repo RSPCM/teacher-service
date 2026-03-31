@@ -2,7 +2,6 @@ spring:
   application:
     name: teacher-service
 
-
   datasource:
     url: jdbc:postgresql://161.35.72.98:5432/teacher
     username: user

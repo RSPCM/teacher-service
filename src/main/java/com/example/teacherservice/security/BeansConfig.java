@@ -1,3 +1,4 @@
+/*
 package com.example.teacherservice.security;
 
 import lombok.RequiredArgsConstructor;
@@ -30,3 +31,4 @@ public class BeansConfig {
         return new CorsFilter(source);
     }
 }
+*/
