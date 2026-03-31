@@ -1,6 +1,5 @@
 package com.example.teacherservice.util;
 
-import com.example.teacherservice.service.RequestAuditLogService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -17,7 +16,6 @@ import java.io.IOException;
 @Component
 @RequiredArgsConstructor
 public class AuditLoggingFilter extends OncePerRequestFilter {
-    private final RequestAuditLogService requestAuditLogService;
 
     @Override
     protected void doFilterInternal(
@@ -40,9 +38,6 @@ public class AuditLoggingFilter extends OncePerRequestFilter {
                 int status = response.getStatus();
                 String remoteAddress = resolveClientIp(request);
 
-                requestAuditLogService.log(
-                        requestId, method, uri, query, remoteAddress, userAgent, status, durationMs
-                );
             }catch (Exception ex) {
                 log.warn("Failed to persist audit log: {}", ex.getMessage());
                 log.debug("Audit logging failure", ex);
