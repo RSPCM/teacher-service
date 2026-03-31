@@ -1,0 +1,60 @@
+spring:
+
+  datasource:
+    url: jdbc:postgresql://46.101.224.6:5432/rspcm
+    username: endragon
+    password: 3875671
+
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+
+  rabbitmq:
+    username: endragon
+    password: 3875671
+    host: 46.101.224.6
+    port: 5672
+    listener:
+      simple:
+        retry:
+          enabled: true
+          initial-interval: 1000ms
+          max-interval: 10000ms
+          multiplier: 2
+          max-retries: 3
+
+  springdoc:
+    api-docs:
+      enabled: true
+      path: /swagger-ui.html
+
+  management:
+    endpoints:
+      web:
+        exposure:
+          include: "*"
+    endpoint:
+      health:
+        show-details: always
+
+  eureka:
+    instance:
+      hostname: auth-service
+    client:
+      service-url:
+        defaultZone: http://167.71.34.190.6:8761/eureka/
+
+otp:
+  retry-wait-time: 60
+  retry-count: 3
+  time-to-live: 120
+  block-duration: 600
+
+notification:
+  eskiz:
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
+
+token:
+  expiration: 86400
+  token: nC1zvT1QWqD7jVqz9Z2Dq9cF4o3j1+gZB6gXx8Llx9A=
